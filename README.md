@@ -130,12 +130,17 @@ npm test          # 单元测试（vitest）
 npm run lint      # eslint
 ```
 
-**主发布路径（nginx 自建服务器）**：构建后把 `dist/` 上传到服务器 `/var/www/briandolph/`。
-nginx 关键配置（`/etc/nginx/conf.d/briandolph.conf`）：
+**主发布路径（nginx 自建服务器）**：构建后把 `dist/` 上传到服务器 `/var/www/self`，线上 <https://self.briandolph.xyz/>。
+nginx 关键配置（`/etc/nginx/conf.d/50-subdomains.conf` 里 `self.briandolph.xyz` 的 server 块）：
 
 - `location / { try_files $uri $uri/ /index.html; }` —— SPA 回退
-- `location /api/ { proxy_pass http://127.0.0.1:3001; }` —— 留言墙后端
-- 静态资源 30 天缓存 + `index.html` 不缓存 + gzip
+- `location /api/ { proxy_pass http://127.0.0.1:3001; }` —— 留言墙后端（**迁子域时最容易漏的一条**）
+- `include /etc/nginx/snippets/security-headers-frame.conf;` —— 安全头，比通用版多放行 `frame-src https://trapiggy.briandolph.xyz`
+- 静态资源 30 天缓存
+
+> ⚠️ `/api/` 反代必须配在**个人站自己的 server 块**里。2026-11-15 从 `briandolph.xyz/self/` 迁到 `self.briandolph.xyz/` 时漏了这条，
+> 前端 `/api/messages` 被 SPA 回退成 HTML、`res.json()` 直接报错，留言墙整页不可用（2026-11-16 已补）。
+> 排查口诀：`curl -I https://self.briandolph.xyz/api/messages` 看 `content-type`，是 `text/html` 就是反代没配。
 
 **关于 GitHub Pages**：仓库已不再维护 `gh-pages` 分支（历史构建产物已清除），线上只保留 nginx 一处。
 `public/CNAME` 已移除，避免与 nginx 争夺 `briandolph.xyz`；`package.json` 里的 `deploy` / `republish`
