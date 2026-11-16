@@ -6,7 +6,7 @@
     <!-- 全局导航栏 -->
     <nav class="app-navbar">
       <div class="app-navbar-inner">
-        <RouterLink class="app-nav-logo" to="/self">Briandolph Qi</RouterLink>
+        <RouterLink class="app-nav-logo" to="/">Briandolph Qi</RouterLink>
         <div class="app-nav-actions">
           <div class="app-nav-links"></div>
           <button
@@ -56,7 +56,7 @@ export default {
 
     // ===== 路由过渡：成就/解锁页干脆弹入，其余内容页柔和淡入 =====
     const pageTransition = computed(() =>
-      route.path.includes('achieve') && route.path !== '/self/achievements' ? 'snap' : 'page'
+      route.path.includes('achieve') && route.path !== '/achievements' ? 'snap' : 'page'
     )
 
     // ===== 深浅主题（各页面都可切换） =====
@@ -81,7 +81,7 @@ export default {
           setItem('achieve_theme_flipper', true)
           showToast('🏆 成就解锁：光影穿梭！')
           setTimeout(() => {
-            router.push('/self/who_i_am/achievement_theme_flipper')
+            router.push('/who_i_am/achievement_theme_flipper')
           }, 1800)
         }
       }

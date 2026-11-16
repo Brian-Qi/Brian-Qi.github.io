@@ -41,7 +41,7 @@
           <h3>遗落之境</h3>
           <p>单人跑团 · 文本冒险。意志 / 洞察属性、物品收集与多结局，仍在开发。</p>
           <div class="co-cta" style="justify-content: flex-start; margin-top: 1rem">
-            <RouterLink class="co-btn" to="/self/moyu/run_game/the_lost_realm">试玩</RouterLink>
+            <RouterLink class="co-btn" to="/moyu/run_game/the_lost_realm">试玩</RouterLink>
           </div>
         </div>
       </div>

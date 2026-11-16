@@ -53,7 +53,7 @@
     </div>
 
     <div class="button-container">
-      <router-link to="/self" class="return-button">
+      <router-link to="/" class="return-button">
         <span class="button-icon">🏠</span>
         回到主界面
       </router-link>
@@ -96,7 +96,7 @@ export default {
     const eggClick = () => {
       eggCount.value++
       if (eggCount.value === 60) {
-        router.push('/self/who_i_am/achieve_idle/achieve_super_idle')
+        router.push('/who_i_am/achieve_idle/achieve_super_idle')
       }
     }
 

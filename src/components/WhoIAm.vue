@@ -146,7 +146,7 @@
 
     <!-- 底部固定导航 -->
     <footer class="who-am-footer">
-      <router-link to="/self" class="back-link">
+      <router-link to="/" class="back-link">
         <span class="button-icon">🏠</span>
         回到首页
       </router-link>
@@ -233,18 +233,18 @@ export default {
     const handleEggClick = () => {
       eggCount.value++
       if (eggCount.value === 50) {
-        router.push('/self/who_i_am/achieve_idle')
+        router.push('/who_i_am/achieve_idle')
       } else if (eggCount.value === 60) {
-        router.push('/self/who_i_am/achieve_idle/achieve_super_idle')
+        router.push('/who_i_am/achieve_idle/achieve_super_idle')
       }
     }
 
     const goToFortune = () => {
-      router.push('/self/who_i_am/fortune')
+      router.push('/who_i_am/fortune')
     }
 
     const goToMoyu = () => {
-      router.push('/self/moyu')
+      router.push('/moyu')
     }
 
     return {

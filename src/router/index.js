@@ -4,15 +4,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 // —— 入口 ——
 const ComingSoon = () => import('../components/ComingSoon.vue')
 
-// —— 公司展示站（/index/*）——
-const CompanyLayout = () => import('../components/company/CompanyLayout.vue')
-const CompanyHome = () => import('../components/company/CompanyHome.vue')
-const CompanyAbout = () => import('../components/company/CompanyAbout.vue')
-const CompanyServices = () => import('../components/company/CompanyServices.vue')
-const CompanyWorks = () => import('../components/company/CompanyWorks.vue')
-const CompanyContact = () => import('../components/company/CompanyContact.vue')
-
-// —— 个人站（/self/*）——
+// —— 个人站（根路径，2026-11-16 从 /self/* 迁移）——
 const Home = () => import('../components/Home.vue')
 const WhoIAm = () => import('../components/WhoIAm.vue')
 const Achievement01 = () => import('../components/Achievement_01.vue')
@@ -32,76 +24,78 @@ const Achievement08 = () => import('../components/Achievement_08.vue')
 const NotFound = () => import('../components/NotFound.vue')
 
 const routes = [
-  /* ===================== 入口过渡页 ===================== */
-  { path: '/', redirect: '/self' },
-  { path: '/self', name: 'comingSoon', component: ComingSoon, meta: { title: 'Briandolph Qi · 施工中' } },
-  { path: '/self/index_01', redirect: '/self/index' },
+  /* ===================== 入口 ===================== */
+  { path: '/', name: 'comingSoon', component: ComingSoon, meta: { title: 'Briandolph Qi · 施工中' } },
+  { path: '/index', name: 'self-home', component: Home, meta: { title: 'Briandolph Qi' } },
 
-  /* ===================== 个人站（/self/*） ===================== */
-  { path: '/self/index', name: 'self-home', component: Home, meta: { title: 'Briandolph Qi' } },
-  { path: '/self/who_i_am', name: 'WhoIAm', component: WhoIAm, meta: { title: '关于我 · Briandolph Qi' } },
-  { path: '/self/who_i_am/achieve_idle', name: 'AchievementIdle', component: Achievement01, meta: { title: '成就解锁 · Briandolph Qi' } },
+  /* ===================== 个人站（根路径） ===================== */
+  { path: '/who_i_am', name: 'WhoIAm', component: WhoIAm, meta: { title: '关于我 · Briandolph Qi' } },
+  { path: '/who_i_am/achieve_idle', name: 'AchievementIdle', component: Achievement01, meta: { title: '成就解锁 · Briandolph Qi' } },
   {
-    path: '/self/who_i_am/achieve_idle/achieve_super_idle',
+    path: '/who_i_am/achieve_idle/achieve_super_idle',
     name: 'Achievement02',
     component: Achievement02,
     meta: { title: '超级摸鱼 · Briandolph Qi' }
   },
-  { path: '/self/achieve_slacking', name: 'Achievement03', component: Achievement03, meta: { title: '摸鱼精灵 · Briandolph Qi' } },
-  { path: '/self/achievements', name: 'AchievementsStats', component: AchievementsStats, meta: { title: '成就图鉴 · Briandolph Qi' } },
-  { path: '/self/moyu', name: 'Moyu', component: Moyu, meta: { title: '摸鱼区 · Briandolph Qi' } },
-  { path: '/self/guestbook', name: 'Guestbook', component: Guestbook, meta: { title: '留言墙 · Briandolph Qi' } },
-  { path: '/self/who_i_am/fortune', name: 'DailyFortune', component: DailyFortune, meta: { title: '今日运势 · Briandolph Qi' } },
+  { path: '/achieve_slacking', name: 'Achievement03', component: Achievement03, meta: { title: '摸鱼精灵 · Briandolph Qi' } },
+  { path: '/achievements', name: 'AchievementsStats', component: AchievementsStats, meta: { title: '成就图鉴 · Briandolph Qi' } },
+  { path: '/moyu', name: 'Moyu', component: Moyu, meta: { title: '摸鱼区 · Briandolph Qi' } },
+  { path: '/guestbook', name: 'Guestbook', component: Guestbook, meta: { title: '留言墙 · Briandolph Qi' } },
+  { path: '/who_i_am/fortune', name: 'DailyFortune', component: DailyFortune, meta: { title: '今日运势 · Briandolph Qi' } },
   {
-    path: '/self/who_i_am/fortune/achieve_lucky_strike',
+    path: '/who_i_am/fortune/achieve_lucky_strike',
     name: 'Achievement05',
     component: Achievement05,
     meta: { title: '成就解锁 · Briandolph Qi' }
   },
   {
-    path: '/self/who_i_am/fortune/achieve_turn_the_tide',
+    path: '/who_i_am/fortune/achieve_turn_the_tide',
     name: 'Achievement06',
     component: Achievement06,
     meta: { title: '成就解锁 · Briandolph Qi' }
   },
   {
-    path: '/self/who_i_am/fortune/achieve_fate_blessed',
+    path: '/who_i_am/fortune/achieve_fate_blessed',
     name: 'HiddenAchievement01',
     component: HiddenAchievement01,
     meta: { title: '隐藏成就 · Briandolph Qi' }
   },
-  { path: '/self/moyu/run_game', name: 'RunGameSelector', component: RunGameSelector, meta: { title: '单人跑团 · Briandolph Qi' } },
+  { path: '/moyu/run_game', name: 'RunGameSelector', component: RunGameSelector, meta: { title: '单人跑团 · Briandolph Qi' } },
   {
-    path: '/self/moyu/run_game/the_lost_realm',
+    path: '/moyu/run_game/the_lost_realm',
     name: 'TheLostRealm',
     component: TheLostRealm,
     meta: { title: '遗落之境 · Briandolph Qi' }
   },
   {
-    path: '/self/who_i_am/achievement_curious',
+    path: '/who_i_am/achievement_curious',
     name: 'Achievement07',
     component: AchievementUnlock,
     meta: { title: '成就解锁 · Briandolph Qi' }
   },
   {
-    path: '/self/who_i_am/achievement_theme_flipper',
+    path: '/who_i_am/achievement_theme_flipper',
     name: 'Achievement08',
     component: Achievement08,
     meta: { title: '成就解锁 · Briandolph Qi' }
   },
 
-  /* ============ 旧个人路径 → /self 迁移重定向（保持老链接可用） ============ */
-  // 旧「秘密空间」路径（更具体的放前面）
-  { path: '/who_i_am/secret_quiz/secret_room/run_game/the_lost_realm', redirect: '/self/moyu/run_game/the_lost_realm' },
-  { path: '/who_i_am/secret_quiz/secret_room/run_game', redirect: '/self/moyu/run_game' },
-  { path: '/who_i_am/secret_quiz/secret_room', redirect: '/self/moyu' },
-  { path: '/who_i_am/secret_quiz', redirect: '/self/moyu' },
-  // 其余旧个人路径整体前移 /self
-  { path: '/who_i_am/:pathMatch(.*)*', redirect: (to) => '/self' + to.path },
-  { path: '/moyu/:pathMatch(.*)*', redirect: (to) => '/self' + to.path },
-  { path: '/guestbook', redirect: '/self/guestbook' },
-  { path: '/achievements', redirect: '/self/achievements' },
-  { path: '/achieve_slacking', redirect: '/self/achieve_slacking' },
+  /* ============ 旧 /self/* → 根路径（老链接继续可用） ============ */
+  { path: '/self', redirect: '/' },
+  {
+    path: '/self/:pathMatch(.*)*',
+    redirect: (to) => {
+      const stripped = to.path.replace(/^\/self/, '')
+      return stripped || '/'
+    }
+  },
+
+  /* ============ 更早期的旧路径 → 摸鱼区 ============ */
+  // 「秘密空间」旧路径（更具体的放前面）
+  { path: '/who_i_am/secret_quiz/secret_room/run_game/the_lost_realm', redirect: '/moyu/run_game/the_lost_realm' },
+  { path: '/who_i_am/secret_quiz/secret_room/run_game', redirect: '/moyu/run_game' },
+  { path: '/who_i_am/secret_quiz/secret_room', redirect: '/moyu' },
+  { path: '/who_i_am/secret_quiz', redirect: '/moyu' },
 
   /* ===================== 404 ===================== */
   { path: '/:pathMatch(.*)*', name: 'NotFound', component: NotFound, meta: { title: '页面不存在 · Briandolph Qi' } }

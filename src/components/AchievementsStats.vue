@@ -131,7 +131,7 @@
         </div>
 
         <div class="button-container">
-          <router-link to="/self" class="return-button"> <span class="button-icon">🏠</span>回到首页 </router-link>
+          <router-link to="/" class="return-button"> <span class="button-icon">🏠</span>回到首页 </router-link>
         </div>
       </div>
     </transition>
@@ -190,7 +190,7 @@ export default {
               if (curiousAch) {
                 curiousAch.unlocked = true
               }
-              router.push('/self/who_i_am/achievement_curious')
+              router.push('/who_i_am/achievement_curious')
             }
           }
         }

@@ -10,7 +10,7 @@
     <div class="container">
       <div class="main-message">
         <h1>
-          <router-link to="/self/who_i_am" class="name-link">
+          <router-link to="/who_i_am" class="name-link">
             <span class="name-highlight">Briandolph Qi</span>
           </router-link>
           <span class="h1-plain">的私人网站</span>
@@ -73,7 +73,7 @@ export default {
 
     const checkAchievement = () => {
       if (tmp_line.value < 40 && progress.value < 40) {
-        router.push('/self/achieve_slacking')
+        router.push('/achieve_slacking')
       } else {
         const messages = [
           '🧙‍♂️\n怎么了怎么了 ⊙ω⊙',
@@ -88,11 +88,11 @@ export default {
     }
 
     const goToAchievements = () => {
-      router.push('/self/achievements')
+      router.push('/achievements')
     }
 
     const goToIndex = () => {
-      router.push('/self/index')
+      router.push('/index')
     }
 
     return {
