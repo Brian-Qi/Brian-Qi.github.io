@@ -17,8 +17,7 @@ const HiddenAchievement01 = () => import('../components/HiddenAchievement_01.vue
 const Moyu = () => import('../components/Moyu.vue')
 const Guestbook = () => import('../components/Guestbook.vue')
 const DailyFortune = () => import('../components/DailyFortune.vue')
-const RunGameSelector = () => import('../components/RunGameSelector.vue')
-const TheLostRealm = () => import('../components/RunGame_TheLostRealm.vue')
+const TravelPiggy = () => import('../components/TravelPiggy.vue')
 const AchievementUnlock = () => import('../components/Achievement_07.vue')
 const Achievement08 = () => import('../components/Achievement_08.vue')
 const NotFound = () => import('../components/NotFound.vue')
@@ -40,6 +39,13 @@ const routes = [
   { path: '/achieve_slacking', name: 'Achievement03', component: Achievement03, meta: { title: '摸鱼精灵 · Briandolph Qi' } },
   { path: '/achievements', name: 'AchievementsStats', component: AchievementsStats, meta: { title: '成就图鉴 · Briandolph Qi' } },
   { path: '/moyu', name: 'Moyu', component: Moyu, meta: { title: '摸鱼区 · Briandolph Qi' } },
+  // 原单人跑团的位置，现在是《旅行猪猪》入口（独立项目，iframe 嵌入）
+  {
+    path: '/moyu/run_game',
+    name: 'TravelPiggy',
+    component: TravelPiggy,
+    meta: { title: '旅行猪猪 · Briandolph Qi' }
+  },
   { path: '/guestbook', name: 'Guestbook', component: Guestbook, meta: { title: '留言墙 · Briandolph Qi' } },
   { path: '/who_i_am/fortune', name: 'DailyFortune', component: DailyFortune, meta: { title: '今日运势 · Briandolph Qi' } },
   {
@@ -59,13 +65,6 @@ const routes = [
     name: 'HiddenAchievement01',
     component: HiddenAchievement01,
     meta: { title: '隐藏成就 · Briandolph Qi' }
-  },
-  { path: '/moyu/run_game', name: 'RunGameSelector', component: RunGameSelector, meta: { title: '单人跑团 · Briandolph Qi' } },
-  {
-    path: '/moyu/run_game/the_lost_realm',
-    name: 'TheLostRealm',
-    component: TheLostRealm,
-    meta: { title: '遗落之境 · Briandolph Qi' }
   },
   {
     path: '/who_i_am/achievement_curious',
@@ -91,9 +90,11 @@ const routes = [
   },
 
   /* ============ 更早期的旧路径 → 摸鱼区 ============ */
+  // 单人跑团已于 2026-11-16 下线，原位置改放《旅行猪猪》；老深链接回跑团位
+  { path: '/moyu/run_game/:pathMatch(.*)*', redirect: '/moyu/run_game' },
   // 「秘密空间」旧路径（更具体的放前面）
-  { path: '/who_i_am/secret_quiz/secret_room/run_game/the_lost_realm', redirect: '/moyu/run_game/the_lost_realm' },
-  { path: '/who_i_am/secret_quiz/secret_room/run_game', redirect: '/moyu/run_game' },
+  { path: '/who_i_am/secret_quiz/secret_room/run_game/the_lost_realm', redirect: '/moyu' },
+  { path: '/who_i_am/secret_quiz/secret_room/run_game', redirect: '/moyu' },
   { path: '/who_i_am/secret_quiz/secret_room', redirect: '/moyu' },
   { path: '/who_i_am/secret_quiz', redirect: '/moyu' },
 

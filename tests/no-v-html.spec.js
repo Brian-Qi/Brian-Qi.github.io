@@ -15,7 +15,7 @@ function walk(dir, out = []) {
   return out
 }
 
-// 守住「不用 v-html 渲染动态内容」这条线（此前 RunGame 用 v-html 拼 HTML）
+// 守住「不用 v-html 渲染动态内容」这条线（此前文本冒险曾用 v-html 拼 HTML）
 describe('安全约定', () => {
   it('src 下没有 v-html 用法', () => {
     const offenders = walk(SRC)

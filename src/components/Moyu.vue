@@ -17,15 +17,15 @@
         </RouterLink>
 
         <RouterLink to="/moyu/run_game" class="moyu-card">
-          <span class="moyu-icon">🎲</span>
+          <span class="moyu-icon">🐷</span>
           <span class="moyu-info">
-            <h3>单人跑团</h3>
-            <p>一个人的桌上冒险，随手来一把。</p>
+            <h3>旅行猪猪 <em>一池猪咪</em></h3>
+            <p>一池水，莲叶上站着一群猪。点一下水面，涟漪把它们荡开。</p>
           </span>
           <span class="moyu-arrow">→</span>
         </RouterLink>
 
-        <a href="/arg_01/" class="moyu-card">
+        <a :href="ARG_URL" target="_blank" rel="noopener" class="moyu-card">
           <span class="moyu-icon">📜</span>
           <span class="moyu-info">
             <h3>第五张财签 <em>ARG</em></h3>
@@ -46,7 +46,16 @@
 </template>
 
 <script>
-export default { name: 'MoyuPage' }
+// ARG《第五张财签》是独立项目，已迁到 works 子域；
+// 写绝对地址，避免在 self 子域下变成 /arg_01/ 而 404。
+const ARG_URL = 'https://works.briandolph.xyz/arg/arg_01/'
+
+export default {
+  name: 'MoyuPage',
+  setup() {
+    return { ARG_URL }
+  }
+}
 </script>
 
 <style scoped>

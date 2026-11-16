@@ -29,9 +29,7 @@ export const STORAGE_KEYS = {
 
   // 用户相关
   USER: {
-    IDENTIFIER: 'user_identifier',
-    GUESTBOOK_ACCESS: 'guestbook_access_granted',
-    QUIZ_ATTEMPTS: 'quiz_attempts_count'
+    IDENTIFIER: 'user_identifier'
   },
 
   // 版本控制

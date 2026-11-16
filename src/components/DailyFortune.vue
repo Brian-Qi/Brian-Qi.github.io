@@ -96,10 +96,16 @@ export default {
       return identifiers.join('#')
     }
 
-    // 生成基于IP和日期的运势
+    // 生成基于用户标识和日期的运势
     const generateFortuneFromIPAndDate = async () => {
       const today = new Date()
-      const dateStr = today.toISOString().slice(0, 10) // YYYY-MM-DD格式
+      // 用「本地日期」做种子。toISOString() 是 UTC：北京时间 0–8 点会算成前一天，
+      // 运势要拖到早上 8 点才换，且与卡片上显示的本地日期对不上。
+      const dateStr = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, '0'),
+        String(today.getDate()).padStart(2, '0')
+      ].join('-')
       currentDate.value = today.toLocaleDateString()
 
       try {
