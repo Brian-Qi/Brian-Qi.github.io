@@ -901,3 +901,16 @@ h2 {
   border-bottom: 1px solid transparent;
 }
 .app-beian a:hover { border-bottom-color: currentColor; }
+/* 登录入口（指向账号中心，带 next 回到当前页） */
+.app-nav-links { display: flex; align-items: center; gap: 14px; }
+.app-login {
+  display: inline-flex; align-items: center;
+  padding: 7px 16px;
+  font-size: 14px; font-weight: 600; line-height: 1;
+  border-radius: 8px;
+  border: 1px solid currentColor;
+  text-decoration: none;
+  opacity: .9;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.app-login:hover { opacity: 1; transform: translateY(-1px); text-decoration: none; }
