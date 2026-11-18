@@ -886,3 +886,18 @@ h2 {
     min-height: 44px !important;
   }
 }
+
+/* 备案号（工信部要求：页脚可见并可点击） */
+.app-beian {
+  padding: 18px 16px 22px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: .72;
+}
+.app-beian a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.app-beian a:hover { border-bottom-color: currentColor; }
