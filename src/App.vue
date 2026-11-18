@@ -8,9 +8,7 @@
       <div class="app-navbar-inner">
         <RouterLink class="app-nav-logo" to="/">Briandolph Qi</RouterLink>
         <div class="app-nav-actions">
-          <div class="app-nav-links">
-            <a class="app-login" :href="loginUrl">登录</a>
-          </div>
+          <div class="app-nav-links"></div>
           <button
             class="app-theme-toggle"
             :class="{ 'is-night': theme === 'dark' }"
@@ -172,20 +170,13 @@ export default {
       document.body.style.overflow = ''
     })
 
-    // 登录入口：带上当前页，登录后回到原地
-    const loginUrl = computed(() => {
-      const back = typeof window === 'undefined' ? 'https://self.briandolph.xyz/' : window.location.href
-      return 'https://account.briandolph.xyz/login?next=' + encodeURIComponent(back)
-    })
-
     return {
       pageTransition,
       theme,
       effectiveTheme,
       toggleTheme,
       toastVisible,
-      toastMessage,
-      loginUrl
+      toastMessage
     }
   }
 }
