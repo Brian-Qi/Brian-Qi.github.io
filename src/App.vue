@@ -6,16 +6,9 @@
     <!-- 全局导航栏 -->
     <nav class="app-navbar">
       <div class="app-navbar-inner">
-        <RouterLink class="app-nav-logo" to="/index" aria-label="Briandolph Qi">
-          <img class="nav-mark" src="/brand/logo.svg" alt="" width="26" height="26" />
-          <span class="nav-name" aria-hidden="true"></span>
-        </RouterLink>
+        <RouterLink class="app-nav-logo" to="/">Briandolph Qi</RouterLink>
         <div class="app-nav-actions">
-          <ul class="app-nav-links">
-            <li v-for="n in navItems" :key="n.to">
-              <RouterLink :class="{ active: isNavActive(n.to) }" :to="n.to">{{ n.label }}</RouterLink>
-            </li>
-          </ul>
+          <div class="app-nav-links"></div>
           <button
             class="app-theme-toggle"
             :class="{ 'is-night': theme === 'dark' }"
@@ -177,19 +170,7 @@ export default {
       document.body.style.overflow = ''
     })
 
-    // 导航项（与公司站同一套呈现方式）
-    const navItems = [
-      { to: '/index', label: '首页' },
-      { to: '/who_i_am', label: '关于我' },
-      { to: '/guestbook', label: '留言墙' },
-      { to: '/moyu', label: '摸鱼' },
-      { to: '/achievements', label: '成就' }
-    ]
-    const isNavActive = (p) => route.path === p || route.path.startsWith(p + '/')
-
     return {
-      navItems,
-      isNavActive,
       pageTransition,
       theme,
       effectiveTheme,
