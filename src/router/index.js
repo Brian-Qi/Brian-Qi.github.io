@@ -24,8 +24,9 @@ const NotFound = () => import('../components/NotFound.vue')
 
 const routes = [
   /* ===================== 入口 ===================== */
-  { path: '/', name: 'comingSoon', component: ComingSoon, meta: { title: 'Briandolph Qi · 施工中' } },
-  { path: '/index', name: 'self-home', component: Home, meta: { title: 'Briandolph Qi' } },
+  { path: '/', name: 'self-home', component: Home, meta: { title: 'Briandolph Qi' } },
+  { path: '/coming-soon', name: 'comingSoon', component: ComingSoon, meta: { title: 'Briandolph Qi · 施工中' } },
+  { path: '/index', redirect: '/' },
 
   /* ===================== 个人站（根路径） ===================== */
   { path: '/who_i_am', name: 'WhoIAm', component: WhoIAm, meta: { title: '关于我 · Briandolph Qi' } },
