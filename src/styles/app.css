@@ -11,13 +11,34 @@
   src: url('~@/assets/fonts/GreatVibes-Regular.ttf') format('truetype');
 }
 
-/* DigifaceWide — 本地 ttf（public/index.html 有 preload，此前缺 @font-face 导致每页 404） */
+/* Space Grotesk — SIL OFL 1.1（替代原 Space Grotesk，后者禁止再分发） */
 @font-face {
-  font-family: 'DigifaceWide';
+  font-family: 'Space Grotesk';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('~@/assets/fonts/DigifaceWide-Regular.ttf') format('truetype');
+  src: url('~@/assets/fonts/space-grotesk-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('~@/assets/fonts/space-grotesk-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('~@/assets/fonts/space-grotesk-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('~@/assets/fonts/space-grotesk-latin-700-normal.woff2') format('woff2');
 }
 
 /* 导入移动端优化样式 */
@@ -361,6 +382,8 @@ body {
 }
 
 /* 站内导航链接（公司站 / 个人站互跳） */
+/* 导航容器保留（顶部栏与昼夜切换的布局占位），但不再承载导航链接；
+   .app-nav-link 系列样式已于 2026-11-24 按审计决策清除。 */
 .app-nav-links {
   display: flex;
   align-items: center;
@@ -376,30 +399,8 @@ body {
 .app-nav-links::-webkit-scrollbar {
   display: none;
 }
-.app-nav-link {
-  font-size: 0.86rem;
-  color: var(--app-text-secondary);
-  text-decoration: none;
-  padding: 0.35em 0.7em;
-  border-radius: 999px;
-  white-space: nowrap;
-  flex: 0 0 auto;
-  transition: color var(--app-transition), background var(--app-transition);
-}
 .app-theme-toggle {
   flex: 0 0 auto;
-}
-.app-nav-link:hover {
-  color: var(--app-accent);
-  background: var(--app-tag-bg);
-}
-.app-nav-link.router-link-exact-active {
-  color: var(--app-accent);
-  font-weight: 600;
-}
-.app-nav-link.soft {
-  opacity: 0.6;
-  font-size: 0.8rem;
 }
 @media (max-width: 720px) {
   .app-nav-logo {
@@ -411,11 +412,7 @@ body {
   .app-nav-actions {
     gap: 0.4rem;
   }
-  .app-nav-link {
-    font-size: 0.8rem;
-    padding: 0.35em 0.5em;
   }
-}
 
 /* ========== 昼夜切换：日月升降 + 天空轨 + 径向揭幕 ========== */
 .app-theme-toggle {
@@ -901,3 +898,15 @@ h2 {
   border-bottom: 1px solid transparent;
 }
 .app-beian a:hover { border-bottom-color: currentColor; }
+/* 视觉隐藏但保留给屏幕阅读器（AX：删掉可见提示后，信息仍可被辅助技术获取） */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

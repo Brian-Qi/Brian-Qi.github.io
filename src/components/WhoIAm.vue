@@ -23,7 +23,7 @@
       <!-- 区域1: 当前身份 -->
       <section class="section-card">
         <div class="section-inner">
-          <h2>🔍 当前身份</h2>
+          <h2><span aria-hidden="true">🔍</span> 当前身份</h2>
 
           <div class="info-block">
             <h3 class="info-title">📋 基础信息</h3>
@@ -69,14 +69,14 @@
       <!-- 区域2: 当前项目状态 -->
       <section class="section-card">
         <div class="section-inner">
-          <h2>🚀 在搞啥</h2>
+          <h2><span aria-hidden="true">🚀</span> 在搞啥</h2>
           <ul class="simple-list">
             <li>这个网站 → <span class="highlight">80% 摸鱼</span>，20% 写代码</li>
             <li>下个项目 → <span class="highlight">还在想(叉腰)</span> 大概 可能 也许 鬼知道呢</li>
             <li>日常任务 → 修自己的bug，笑别人的bug，然后发现自己就是bug</li>
           </ul>
 
-          <h2>🎧 摸鱼装备</h2>
+          <h2><span aria-hidden="true">🎧</span> 摸鱼装备</h2>
           <ul class="simple-list">
             <li>耳机 → 用来假装在听歌，其实在发呆</li>
             <li>手机 → 主要是在AI帮我干活的时候摸鱼</li>
@@ -92,7 +92,7 @@
       <!-- 区域3: 不靠谱能力图鉴 -->
       <section class="section-card">
         <div class="section-inner">
-          <h2>📊 不靠谱能力图鉴</h2>
+          <h2><span aria-hidden="true">📊</span> 不靠谱能力图鉴</h2>
           <div class="skill-item">
             <span>写Bug</span>
             <div class="skill-bar"><div class="skill-fill" style="width: 98%">98%</div></div>
@@ -123,12 +123,30 @@
       <!-- 区域4: 彩蛋区 -->
       <section class="section-card">
         <div class="section-inner">
-          <h2>🥚 彩蛋区</h2>
-          <div class="egg-item" @click="goToFortune">
+          <h2><span aria-hidden="true">🥚</span> 彩蛋区</h2>
+          <div
+            class="egg-item"
+            role="button"
+            tabindex="0"
+            aria-label="查看今日运势"
+            data-testid="egg-fortune"
+            @click="goToFortune"
+            @keydown.enter.prevent="goToFortune"
+            @keydown.space.prevent="goToFortune"
+          >
             <span>🔮 今日运势</span>
-            <span class="secret-message" style="margin-left: auto">点击查看 →</span>
+            <span class="chevron" aria-hidden="true">→</span>
           </div>
-          <div class="egg-item" @click="handleEggClick">
+          <div
+            class="egg-item"
+            role="button"
+            tabindex="0"
+            aria-label="敲一下（累计次数）"
+            data-testid="egg-hammer"
+            @click="handleEggClick"
+            @keydown.enter.prevent="handleEggClick"
+            @keydown.space.prevent="handleEggClick"
+          >
             <span>🔨 点击次数：{{ eggCount }}</span>
             <span v-if="eggCount >= 50" class="secret-message" style="margin-left: auto">🎉 成就达成！</span>
             <span v-else-if="eggCount > 40" class="secret-message" style="margin-left: auto">好吧你赢了 🏆</span>
@@ -136,9 +154,18 @@
             <span v-else-if="eggCount > 20" class="secret-message" style="margin-left: auto">给你闲的(*￣︿￣)</span>
             <span v-else-if="eggCount > 10" class="secret-message" style="margin-left: auto">你还真点啊？</span>
           </div>
-          <div class="egg-item" @click="goToMoyu">
+          <div
+            class="egg-item"
+            role="button"
+            tabindex="0"
+            aria-label="去摸鱼区"
+            data-testid="egg-moyu"
+            @click="goToMoyu"
+            @keydown.enter.prevent="goToMoyu"
+            @keydown.space.prevent="goToMoyu"
+          >
             <span>🐟 摸鱼区</span>
-            <span class="secret-message" style="margin-left: auto">点击进入 →</span>
+            <span class="chevron" aria-hidden="true">→</span>
           </div>
         </div>
       </section>

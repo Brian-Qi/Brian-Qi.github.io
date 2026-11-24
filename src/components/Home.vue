@@ -3,7 +3,6 @@
     <div class="p-wrap">
       <!-- 页头：与主站同一套排版语言 -->
       <header class="p-head">
-        <p class="p-k">About</p>
         <h1 class="p-title">Briandolph Qi</h1>
         <p class="p-lead">
           独立开发者 · 彼岸时墟游戏工作室<br />
@@ -35,10 +34,7 @@
           </section>
 
           <section class="p-sec">
-            <h2 class="p-sec-title">常用技术</h2>
-            <ul class="p-skills">
-              <li v-for="s in skills" :key="s">{{ s }}</li>
-            </ul>
+            <p class="p-stack">{{ skills.join(' · ') }}</p>
           </section>
 
           <section class="p-sec">
@@ -58,14 +54,22 @@
               <li><a href="https://github.com/Brian-Qi" target="_blank" rel="noopener noreferrer">GitHub</a></li>
               <li><a href="mailto:qisihao666@163.com">Email</a></li>
               <li><RouterLink to="/guestbook">留言墙</RouterLink></li>
-              <li><RouterLink to="/who_i_am">关于我 · 更长的版本</RouterLink></li>
+              <li><RouterLink to="/who_i_am">关于我</RouterLink></li>
             </ul>
           </section>
 
           <section class="p-sec p-quote-box">
             <h2 class="p-sec-title">今日一句</h2>
-            <p class="p-quote" @click="fetchHitokoto">{{ hitokoto.text }}</p>
-            <p class="p-quote-hint">点一下换一句</p>
+            <p
+              class="p-quote"
+              role="button"
+              tabindex="0"
+              aria-label="换一句"
+              data-testid="quote-refresh"
+              @click="fetchHitokoto"
+              @keydown.enter.prevent="fetchHitokoto"
+              @keydown.space.prevent="fetchHitokoto"
+            >{{ hitokoto.text }}</p>
           </section>
 
           <section class="p-sec">
@@ -149,31 +153,16 @@ export default {
 <style scoped>
 .p-page {
   min-height: 100%;
-  padding: clamp(28px, 4.5vw, 72px) 0 clamp(40px, 5vw, 80px);
+  padding: clamp(36px, 5.2vw, 84px) 0 clamp(40px, 5vw, 80px);
 }
 .p-wrap {
   width: min(1180px, 90vw);
   margin: 0 auto;
 }
 
-/* 页头：eyebrow + 大标题 + lead + meta，和主站同款节奏 */
-.p-k {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 16px;
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--app-accent);
-}
-.p-k::before {
-  content: '';
-  width: 26px;
-  height: 2px;
-  background: var(--app-accent);
-}
+/* 页头：大标题 + lead + meta。
+   原 eyebrow（「About」+ 26px 横线）已按 UX/DX/AX 审计规范删除，
+   层级改由 h1 字号与上留白承担（.p-page 的 padding-top 已相应上调）。 */
 .p-title {
   margin: 0 0 14px;
   font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
@@ -251,6 +240,13 @@ export default {
   line-height: 1.6;
   color: var(--app-text-muted);
 }
+.p-stack {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--app-text-secondary);
+  letter-spacing: 0.01em;
+}
 .p-work-tag {
   grid-row: 1 / span 2;
   grid-column: 2;
@@ -265,21 +261,6 @@ export default {
 }
 
 /* 技术栈 */
-.p-skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.p-skills li {
-  padding: 5px 11px;
-  border: 1px solid var(--app-border);
-  border-radius: 4px;
-  font-size: 12.5px;
-  color: var(--app-text-secondary);
-}
 
 .p-text {
   margin: 0;
@@ -312,8 +293,15 @@ export default {
   line-height: 1.75;
   color: var(--app-text);
   cursor: pointer;
+  border-radius: 3px;
+  transition: color 0.15s ease;
 }
-.p-quote-hint { margin: 10px 0 0; font-size: 11.5px; color: var(--app-text-muted); }
+/* 「点一下换一句」提示文字已删除，可点性改由光标 + 悬停反馈承担 */
+.p-quote:hover { color: var(--app-accent); }
+.p-quote:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 3px;
+}
 
 /* 页脚 */
 .p-foot {

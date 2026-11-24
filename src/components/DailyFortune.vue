@@ -11,7 +11,6 @@
         <div class="fortune-level" :style="{ color: fortuneColor }">{{ fortuneLevel }}</div>
         <div class="fortune-text">{{ fortuneText }}</div>
         <div class="fortune-date">{{ currentDate }}</div>
-        <div class="fortune-tip">✨ 运势每日更新，明天再来看看 ✨</div>
       </div>
 
       <div class="button-group">
@@ -244,13 +243,6 @@ export default {
   font-size: 0.9rem;
   color: var(--app-accent-text);
   margin-bottom: 1rem;
-}
-.fortune-tip {
-  font-size: 0.8rem;
-  color: var(--app-text-muted);
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px dashed var(--app-divider);
 }
 .button-group {
   margin-top: 2rem;

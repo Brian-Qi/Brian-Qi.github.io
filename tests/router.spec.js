@@ -11,16 +11,20 @@ import router from '../src/router/index.js'
 //   公司站 /index/* 与单人跑团已下线，仅保留老链接重定向
 
 describe('路由 · 入口与个人主页', () => {
-  it('根路径是 ComingSoon 首页', () => {
+  it('根路径是作品集首页（2026-11-16 bbdcf77 起，ComingSoon 降级为彩蛋页）', () => {
     const r = router.resolve('/')
+    expect(r.name).toBe('self-home')
+    expect(r.meta.title).toBe('Briandolph Qi')
+  })
+
+  it('/coming-soon 仍可直达（成就 03 的触发页，不可删）', () => {
+    const r = router.resolve('/coming-soon')
     expect(r.name).toBe('comingSoon')
     expect(r.meta.title).toContain('施工中')
   })
 
-  it('/index 是个人主页（不是公司站）', () => {
-    const r = router.resolve('/index')
-    expect(r.name).toBe('self-home')
-    expect(r.meta.title).toBe('Briandolph Qi')
+  it('/index 是重定向到根路径（历史链接兼容）', () => {
+    expect(router.resolve('/index').matched[0].redirect).toBe('/')
   })
 
   it('公司站路由已下线，落到 404 而不是复活', () => {
@@ -51,9 +55,9 @@ describe('路由 · 个人站页面', () => {
   })
 
   it('每个页面都有 meta.title', () => {
-    const paths = ['/', '/index', '/who_i_am', '/moyu', '/guestbook', '/achievements', '/who_i_am/fortune']
+    const paths = ['/', '/coming-soon', '/who_i_am', '/moyu', '/guestbook', '/achievements', '/who_i_am/fortune']
     for (const p of paths) {
-      expect(router.resolve(p).meta.title).toBeTruthy()
+      expect(router.resolve(p).meta.title, `${p} 缺少 meta.title`).toBeTruthy()
     }
   })
 })
