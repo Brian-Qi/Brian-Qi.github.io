@@ -87,7 +87,7 @@
       <footer class="p-foot">
         <span>Copyright © {{ now.year }} Briandolph Qi</span>
         <span class="p-foot-right">
-          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026048634号</a>
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026048634号-1</a>
         </span>
       </footer>
     </div>
