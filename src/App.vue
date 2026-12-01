@@ -42,7 +42,7 @@
     </div>
 
     <footer class="app-beian">
-      <a href="https://beian.mps.gov.cn/#/query/webSearch?code=33010502013899" target="_blank" rel="noopener noreferrer">浙公网安备33010502013899号</a>      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026048634号-1</a>
+      <a href="https://beian.mps.gov.cn/#/query/webSearch?code=33010502013899" target="_blank" rel="noopener noreferrer"><img src="/beian.png" width="20" height="21" alt="" style="vertical-align:-4px;margin-right:4px">浙公网安备33010502013899号</a>      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026048634号-1</a>
     </footer>
   </div>
 </template>
