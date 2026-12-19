@@ -1,320 +1,340 @@
 <template>
-  <div class="p-page">
-    <div class="p-wrap">
-      <!-- 页头：与主站同一套排版语言 -->
-      <header class="p-head">
-        <h1 class="p-title">Briandolph Qi</h1>
-        <p class="p-lead">
-          独立开发者 · 彼岸时墟游戏工作室<br />
-          做数字内容与交互体验——从策划、设计到开发上线，一个人走完全程。
-        </p>
-        <div class="p-meta">
-          <span>杭州</span>
-          <span class="p-sep">·</span>
-          <span>{{ now.hour }}:{{ now.minute }} {{ now.weekday }}</span>
-          <span class="p-sep">·</span>
-          <span class="p-open">现接受定制开发合作</span>
-        </div>
-      </header>
+  <div class="c-page">
+    <canvas ref="bgCanvas" class="bg-particles" aria-hidden="true"></canvas>
+    <div class="c-card">
+      <div class="c-avatar"><img :src="avatar" alt="Briandolph Qi" /></div>
 
-      <div class="p-cols">
-        <!-- 左：作品与能力 -->
-        <div>
-          <section class="p-sec">
-            <h2 class="p-sec-title">精选作品</h2>
-            <ul class="p-works">
-              <li v-for="w in works" :key="w.name">
-                <a class="p-work" :href="w.url" target="_blank" rel="noopener noreferrer">
-                  <span class="p-work-name">{{ w.name }}</span>
-                  <span class="p-work-desc">{{ w.desc }}</span>
-                  <span class="p-work-tag">{{ w.tag }}</span>
-                </a>
-              </li>
-            </ul>
-          </section>
+      <h1 class="c-name">Briandolph Qi</h1>
+      <p class="c-role"><span class="c-dot"></span>Developer · 彼岸时墟游戏工作室</p>
 
-          <section class="p-sec">
-            <p class="p-stack">{{ skills.join(' · ') }}</p>
-          </section>
+      <div class="c-rule"></div>
 
-          <section class="p-sec">
-            <h2 class="p-sec-title">在做什么</h2>
-            <p class="p-text">
-              把公司站与几个长期项目维护好；账号系统刚上线，正在接入短信与更多子域。
-              顺手在写一些关于 WebGL 与大场景性能的笔记。
-            </p>
-          </section>
-        </div>
+      <p class="c-bio" @click="toggleBio">{{ bioLines.join('') }}</p>
 
-        <!-- 右：联系与状态 -->
-        <aside class="p-side">
-          <section class="p-sec">
-            <h2 class="p-sec-title">联系</h2>
-            <ul class="p-links">
-              <li><a href="https://github.com/Brian-Qi" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-              <li><a href="mailto:qisihao666@163.com">Email</a></li>
-              <li><RouterLink to="/guestbook">留言墙</RouterLink></li>
-              <li><RouterLink to="/who_i_am">关于我</RouterLink></li>
-            </ul>
-          </section>
+      <nav class="c-links">
+        <template v-for="(link, i) in socialLinks" :key="link.name">
+          <a
+            class="c-link"
+            :href="link.url"
+            :target="link.url.startsWith('http') ? '_blank' : undefined"
+            :rel="link.url.startsWith('http') ? 'noopener' : undefined"
+            @click="onSocial(link, $event)"
+            >{{ link.name }}</a
+          >
+          <span v-if="i < socialLinks.length - 1" class="c-sep">·</span>
+        </template>
+      </nav>
 
-          <section class="p-sec p-quote-box">
-            <h2 class="p-sec-title">今日一句</h2>
-            <p
-              class="p-quote"
-              role="button"
-              tabindex="0"
-              aria-label="换一句"
-              data-testid="quote-refresh"
-              @click="fetchHitokoto"
-              @keydown.enter.prevent="fetchHitokoto"
-              @keydown.space.prevent="fetchHitokoto"
-            >{{ hitokoto.text }}</p>
-          </section>
+      <div class="c-rule"></div>
 
-          <section class="p-sec">
-            <h2 class="p-sec-title">别处</h2>
-            <ul class="p-links p-links-sm">
-              <li><RouterLink to="/moyu">摸鱼</RouterLink></li>
-              <li><RouterLink to="/achievements">成就</RouterLink></li>
-              <li><RouterLink to="/who_i_am/fortune">今日运势</RouterLink></li>
-              <li><a href="https://www.briandolph.xyz/" target="_blank" rel="noopener noreferrer">公司站</a></li>
-            </ul>
-          </section>
-        </aside>
+      <div class="c-meta">
+        <span class="c-time">{{ now.hour }}:{{ now.minute }}:{{ now.second }} · {{ now.weekday }}</span>
+        <span class="c-quote" @click="fetchHitokoto">{{ hitokoto.text }}</span>
       </div>
-
-      <footer class="p-foot">
-        <span>Copyright © {{ now.year }} Briandolph Qi</span>
-        <span class="p-foot-right">
-          <a href="https://beian.mps.gov.cn/#/query/webSearch?code=33010502013899" target="_blank" rel="noopener noreferrer"><img src="/beian.png" width="20" height="21" alt="" style="vertical-align:-4px;margin-right:4px">浙公网安备33010502013899号</a>          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026048634号-1</a>
-        </span>
-      </footer>
     </div>
+
+    <footer class="c-foot">
+      <span>Copyright © {{ now.year }} Briandolph Qi</span>
+      <RouterLink class="c-back" to="/">↩ 回到 ComingSoon</RouterLink>
+    </footer>
   </div>
 </template>
 
 <script>
-import { ref, reactive, onMounted, onUnmounted } from 'vue'
+import { ref, reactive, onMounted, onUnmounted, inject, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import hitokotoData from '@/data/hitokoto.json'
+import avatar from '@/assets/avatar.webp'
+import { initParticles, PARTICLE_PALETTES } from '@/utils/particles'
 
 const WEEK = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六']
 
-const works = [
-  { name: '彼岸时墟', desc: '数字内容工作室官网，含交互特效与移动端适配', tag: '官网', url: 'https://www.briandolph.xyz/' },
-  { name: '民俗档案馆', desc: '沉浸式数字展陈，ARG 叙事与档案检索', tag: 'ARG', url: 'https://works.briandolph.xyz/arg/arg_01/' },
-  { name: '旅行猪猪', desc: '互动实验小站，水面模拟与语音留言', tag: '实验', url: 'https://trapiggy.briandolph.xyz/' },
-  { name: '项目驾驶舱', desc: '自用的进度看板：计划 / 需求 / 缺陷 / 甘特', tag: '内部', url: 'https://pm.briandolph.xyz/' },
-]
-
-const skills = ['Vue 3', 'Node.js', 'WebGL / WebGPU', 'Canvas 动效', 'Nginx', 'SQLite / MySQL', '服务器运维']
+const ZH =
+  '一个热爱编程、喜欢捣鼓各种新奇技术的开发者。白天修复 Bug，夜晚创造 Bug，在 Ctrl+C 和 Ctrl+V 之间寻找代码的真谛。'
+const EN =
+  'Hello there! Welcome to my digital garden — feel free to look around, there might be Easter eggs hiding somewhere.'
 
 export default {
   name: 'HomePage',
   setup() {
-    const now = reactive({ year: '', weekday: '', hour: '', minute: '' })
-    let timer = null
+    const router = useRouter()
 
-    function pad(n) {
-      return String(n).padStart(2, '0')
+    // ===== 粒子背景（昼夜换色） =====
+    const bgCanvas = ref(null)
+    const appTheme = inject('appTheme', ref('dark'))
+    let particleSystem = null
+    function startParticles() {
+      if (!bgCanvas.value) return
+      particleSystem = initParticles(bgCanvas.value, PARTICLE_PALETTES[appTheme.value] || PARTICLE_PALETTES.dark)
     }
+    function restartParticles() {
+      if (particleSystem) particleSystem.destroy()
+      startParticles()
+    }
+    watch(appTheme, restartParticles)
+
+    const now = reactive({ year: '', month: '', day: '', weekday: '', hour: '', minute: '', second: '' })
+    let timer = null
     function tick() {
       const d = new Date()
       now.year = d.getFullYear()
+      now.month = String(d.getMonth() + 1).padStart(2, '0')
+      now.day = String(d.getDate()).padStart(2, '0')
       now.weekday = WEEK[d.getDay()]
-      now.hour = pad(d.getHours())
-      now.minute = pad(d.getMinutes())
+      now.hour = String(d.getHours()).padStart(2, '0')
+      now.minute = String(d.getMinutes()).padStart(2, '0')
+      now.second = String(d.getSeconds()).padStart(2, '0')
     }
 
-    const hitokoto = ref({ text: '' })
+    const bioEn = ref(false)
+    const bioLines = ref([ZH])
+    function toggleBio() {
+      bioEn.value = !bioEn.value
+      bioLines.value = [bioEn.value ? EN : ZH]
+    }
+
+    const hitokoto = reactive({ text: '这里应该显示一句话' })
     function fetchHitokoto() {
-      const list = Array.isArray(hitokotoData) ? hitokotoData : hitokotoData?.data || []
-      if (!list.length) {
-        hitokoto.value = { text: '在 Ctrl+C 与 Ctrl+V 之间寻找代码的真谛。' }
-        return
-      }
-      hitokoto.value = list[Math.floor(Math.random() * list.length)]
+      if (!hitokotoData.length) return
+      hitokoto.text = hitokotoData[Math.floor(Math.random() * hitokotoData.length)].text
+    }
+
+    const socialLinks = [
+      { name: 'GitHub', url: 'https://github.com/Brian-Qi' },
+      { name: 'Email', url: 'mailto:qisihao666@163.com' },
+      { name: '留言墙', url: '/guestbook' },
+      { name: '关于我', url: '/who_i_am' }
+    ]
+    function onSocial(link, e) {
+      if (link.url.startsWith('http') || link.url.startsWith('mailto')) return
+      e.preventDefault()
+      router.push(link.url)
     }
 
     onMounted(() => {
       tick()
-      timer = setInterval(tick, 1000 * 20)
+      timer = setInterval(tick, 1000)
       fetchHitokoto()
+      startParticles()
     })
     onUnmounted(() => {
-      if (timer) clearInterval(timer)
+      clearInterval(timer)
+      if (particleSystem) particleSystem.destroy()
     })
 
-    return { now, hitokoto, fetchHitokoto, works, skills }
-  },
+    return { avatar, bgCanvas, now, bioLines, toggleBio, hitokoto, fetchHitokoto, socialLinks, onSocial }
+  }
 }
 </script>
 
 <style scoped>
-.p-page {
-  min-height: 100%;
-  padding: clamp(36px, 5.2vw, 84px) 0 clamp(40px, 5vw, 80px);
+.c-page {
+  position: relative;
+  min-height: calc(100vh - 60px);
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
-.p-wrap {
-  width: min(1180px, 90vw);
-  margin: 0 auto;
+.c-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(60% 50% at 50% 42%, var(--app-accent-glow), transparent 70%);
+  opacity: 0.5;
 }
 
-/* 页头：大标题 + lead + meta。
-   原 eyebrow（「About」+ 26px 横线）已按 UX/DX/AX 审计规范删除，
-   层级改由 h1 字号与上留白承担（.p-page 的 padding-top 已相应上调）。 */
-.p-title {
-  margin: 0 0 14px;
-  font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
-  font-size: clamp(38px, 5.4vw, 76px) !important;
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.02;
+.bg-particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
 }
-.p-lead {
-  margin: 0 0 18px;
-  max-width: 46em;
-  font-size: clamp(15px, 1.1vw, 17px);
-  line-height: 1.75;
+
+.c-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  text-align: center;
+}
+
+.c-avatar {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 1.4rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 14px 34px -12px var(--app-accent-glow);
+  animation: c-rise 0.7s ease both;
+}
+.c-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.c-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.6rem, 7vw, 4.1rem) !important;
+  line-height: 1.05 !important;
+  color: var(--app-text);
+  animation: c-rise 0.7s ease 0.06s both;
+}
+
+.c-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
   color: var(--app-text-secondary);
+  animation: c-rise 0.7s ease 0.12s both;
 }
-.p-meta {
+.c-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #42b983;
+  box-shadow: 0 0 8px #42b983;
+}
+
+.c-rule {
+  height: 1px;
+  margin: 2rem 0;
+  background: linear-gradient(90deg, transparent, var(--app-border), transparent);
+}
+
+.c-bio {
+  font-family: 'LXGW WenKai', cursive;
+  font-size: 1rem;
+  line-height: 2;
+  color: var(--app-text-secondary);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.c-bio:hover {
+  color: var(--app-text);
+}
+
+.c-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  color: var(--app-text-muted);
-  letter-spacing: 0.02em;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 1.7rem;
 }
-.p-sep { opacity: 0.45; }
-.p-open { color: var(--app-accent); }
-
-/* 两栏 */
-.p-cols {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  gap: clamp(28px, 4vw, 64px);
-  margin-top: clamp(36px, 5vw, 72px);
-  padding-top: clamp(28px, 3.4vw, 48px);
-  border-top: 1px solid var(--app-border);
-}
-@media (max-width: 860px) {
-  .p-cols { grid-template-columns: 1fr; gap: 36px; }
-}
-
-.p-sec + .p-sec { margin-top: clamp(24px, 3vw, 40px); }
-.p-sec-title {
-  margin: 0 0 14px;
-  font-size: 12.5px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.16em !important;
-  line-height: 1.6 !important;
-  text-transform: uppercase;
-  color: var(--app-text-muted);
-}
-
-/* 作品列表：每行一条，左侧名字、右侧标签 */
-.p-works { list-style: none; margin: 0; padding: 0; }
-.p-work {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 4px 16px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--app-border);
-  text-decoration: none;
-  color: inherit;
-  transition: border-color 0.2s ease;
-}
-.p-works li:first-child .p-work { border-top: 1px solid var(--app-border); }
-.p-work:hover { border-color: var(--app-accent); text-decoration: none; }
-.p-work-name {
-  font-size: clamp(15px, 1vw, 17px);
-  font-weight: 600;
+.c-link {
+  position: relative;
+  font-size: 0.92rem;
   color: var(--app-text);
+  padding-bottom: 2px;
+  transition: color 0.25s ease;
 }
-.p-work:hover .p-work-name { color: var(--app-accent); }
-.p-work-desc {
-  grid-column: 1;
-  font-size: 13px;
-  line-height: 1.6;
+.c-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: var(--app-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s ease;
+}
+.c-link:hover {
+  color: var(--app-accent);
+}
+.c-link:hover::after {
+  transform: scaleX(1);
+}
+.c-sep {
   color: var(--app-text-muted);
 }
-.p-stack {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.9;
-  color: var(--app-text-secondary);
-  letter-spacing: 0.01em;
+
+.c-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  font-size: 0.76rem;
+  color: var(--app-text-muted);
 }
-.p-work-tag {
-  grid-row: 1 / span 2;
-  grid-column: 2;
-  align-self: center;
-  padding: 3px 9px;
-  border: 1px solid var(--app-border);
-  border-radius: 4px;
-  font-size: 11.5px;
-  letter-spacing: 0.06em;
-  color: var(--app-text-secondary);
+.c-time {
+  font-family: 'Consolas', 'Menlo', monospace;
+  letter-spacing: 0.04em;
   white-space: nowrap;
 }
-
-/* 技术栈 */
-
-.p-text {
-  margin: 0;
-  font-size: 14.5px;
-  line-height: 1.8;
-  color: var(--app-text-secondary);
-}
-
-/* 侧栏 */
-.p-side { position: sticky; top: 80px; align-self: start; }
-.p-links { list-style: none; margin: 0; padding: 0; }
-.p-links li { border-bottom: 1px solid var(--app-border); }
-.p-links li:first-child { border-top: 1px solid var(--app-border); }
-.p-links a {
-  display: block;
-  padding: 11px 0;
-  font-size: 14px;
-  color: var(--app-text-secondary);
-  text-decoration: none;
-  transition: color 0.2s ease, padding-left 0.2s ease;
-}
-.p-links a:hover { color: var(--app-accent); padding-left: 4px; }
-.p-links-sm a { font-size: 13px; padding: 9px 0; }
-
-.p-quote-box { padding: 16px 18px; border: 1px solid var(--app-border); border-radius: 4px; }
-.p-quote-box .p-sec-title { margin-bottom: 10px; }
-.p-quote {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.75;
-  color: var(--app-text);
+.c-quote {
+  font-family: 'LXGW WenKai', cursive;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   cursor: pointer;
-  border-radius: 3px;
-  transition: color 0.15s ease;
+  transition: color 0.25s ease;
 }
-/* 「点一下换一句」提示文字已删除，可点性改由光标 + 悬停反馈承担 */
-.p-quote:hover { color: var(--app-accent); }
-.p-quote:focus-visible {
-  outline: 2px solid var(--app-accent);
-  outline-offset: 3px;
+.c-quote:hover {
+  color: var(--app-text-secondary);
 }
 
-/* 页脚 */
-.p-foot {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: clamp(40px, 5vw, 80px);
-  padding-top: 20px;
-  border-top: 1px solid var(--app-border);
-  font-size: 12.5px;
+.c-foot {
+  position: relative;
+  margin-top: 2.6rem;
+  font-size: 0.75rem;
   color: var(--app-text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
 }
-.p-foot a { color: inherit; text-decoration: none; }
-.p-foot a:hover { color: var(--app-accent); }
+
+.c-back {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--app-text-muted);
+  opacity: 0.55;
+  transition:
+    opacity 0.25s ease,
+    color 0.25s ease;
+}
+.c-back:hover {
+  opacity: 1;
+  color: var(--app-accent);
+}
+
+@keyframes c-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .c-page {
+    height: auto;
+    min-height: calc(100vh - 52px);
+  }
+  .c-meta {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .c-quote {
+    white-space: normal;
+  }
+}
 </style>

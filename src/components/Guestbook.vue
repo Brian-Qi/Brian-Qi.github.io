@@ -65,24 +65,13 @@
           <span class="toggle-label">开启署名</span>
         </div>
         <div v-if="showSignature" class="signature-input">
-          <label class="sr-only" for="gb-signature">署名</label>
-          <span id="gb-signature-hint" class="sr-only">留空则显示为匿名</span>
-          <input
-            id="gb-signature"
-            v-model="signature"
-            type="text"
-            placeholder="署名"
-            maxlength="20"
-            aria-describedby="gb-signature-hint"
-          />
+          <input v-model="signature" type="text" placeholder="输入你的大名（留空则显示匿名）" maxlength="20" />
         </div>
         <div class="message-input-row">
-          <label class="sr-only" for="gb-message">留言内容</label>
           <input
-            id="gb-message"
             v-model="newMessage"
             type="text"
-            placeholder="说点什么"
+            placeholder="写点什么吧..."
             maxlength="200"
             @keyup.enter="submitNewMessage"
             :disabled="loading"
@@ -106,8 +95,9 @@
       <transition name="login-fade">
         <div v-if="showLogin" class="login-overlay" @click.self="closeLogin">
           <div class="login-card">
-            <div class="login-logo" aria-hidden="true">🔐</div>
+            <div class="login-logo">🔐</div>
             <h2>控制台</h2>
+            <p class="login-sub">此路不通，闲人免进</p>
             <input
               type="text"
               v-model="loginForm.username"

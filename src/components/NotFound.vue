@@ -1,10 +1,12 @@
 <template>
   <div class="nf-wrap">
     <div class="nf-card">
-      <p class="nf-code" aria-hidden="true">404</p>
+      <p class="nf-code">404</p>
       <h1 class="nf-title">这页好像走丢了</h1>
+      <p class="nf-desc">你要找的地址不存在，或者已经被挪走了。</p>
       <div class="nf-actions">
         <RouterLink class="nf-btn primary" to="/">回到首页</RouterLink>
+        <RouterLink class="nf-btn" to="/index">个人主页</RouterLink>
         <RouterLink class="nf-btn" to="/who_i_am">关于我</RouterLink>
       </div>
     </div>
@@ -40,7 +42,7 @@ export default {
 }
 .nf-code {
   margin: 0;
-  font-family: 'Space Grotesk', 'LXGW WenKai', sans-serif;
+  font-family: 'DigifaceWide', 'LXGW WenKai', sans-serif;
   font-size: 64px;
   line-height: 1;
   letter-spacing: 4px;
@@ -51,6 +53,11 @@ export default {
   margin: 10px 0 6px;
   font-size: 22px;
   color: var(--app-text, #2c3e50);
+}
+.nf-desc {
+  margin: 0 0 22px;
+  font-size: 14px;
+  color: var(--app-text-secondary, #6b7d95);
 }
 .nf-actions {
   display: flex;

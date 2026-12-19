@@ -295,24 +295,6 @@ li {
   transform: translateX(5px);
 }
 
-/* 键盘可达：原「点击查看 →」文字提示已删除，可点性由 hover + chevron 承担 */
-.egg-item:focus-visible {
-  outline: 2px solid var(--app-accent);
-  outline-offset: 3px;
-}
-
-.chevron {
-  margin-left: auto;
-  color: var(--app-text-muted);
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.egg-item:hover .chevron,
-.egg-item:focus-visible .chevron {
-  transform: translateX(4px);
-  color: var(--app-accent);
-}
-
 .egg-item:last-child {
   margin-bottom: 0;
 }

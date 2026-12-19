@@ -3,33 +3,41 @@
     <div class="moyu-inner">
       <header class="moyu-head">
         <h1>🐟 摸鱼区</h1>
+        <p>累了就进来待会儿，随便逛逛。</p>
       </header>
 
       <div class="moyu-list">
-        <RouterLink to="/guestbook" class="moyu-card" data-testid="moyu-card-guestbook">
+        <RouterLink to="/guestbook" class="moyu-card">
           <span class="moyu-icon">📝</span>
           <span class="moyu-info">
             <h3>留言墙</h3>
+            <p>留几句话，也看看别人留下了什么。</p>
           </span>
-          <span class="moyu-arrow" aria-hidden="true">→</span>
+          <span class="moyu-arrow">→</span>
         </RouterLink>
 
-        <RouterLink to="/moyu/run_game" class="moyu-card" data-testid="moyu-card-piggy">
+        <RouterLink to="/moyu/run_game" class="moyu-card">
           <span class="moyu-icon">🐷</span>
           <span class="moyu-info">
             <h3>旅行猪猪 <em>一池猪咪</em></h3>
+            <p>一池水，莲叶上站着一群猪。点一下水面，涟漪把它们荡开。</p>
           </span>
-          <span class="moyu-arrow" aria-hidden="true">→</span>
+          <span class="moyu-arrow">→</span>
         </RouterLink>
 
-        <a :href="ARG_URL" target="_blank" rel="noopener" class="moyu-card" data-testid="moyu-card-arg">
+        <a :href="ARG_URL" target="_blank" rel="noopener" class="moyu-card">
           <span class="moyu-icon">📜</span>
           <span class="moyu-info">
             <h3>第五张财签 <em>ARG</em></h3>
             <p>民国旧案的民俗解谜 · 约 30 分钟。</p>
           </span>
-          <span class="moyu-arrow" aria-hidden="true">→</span>
+          <span class="moyu-arrow">→</span>
         </a>
+      </div>
+
+      <div class="moyu-more">
+        <span>🚧</span>
+        <span>更多还在这条船上 · 敬请期待</span>
       </div>
 
       <RouterLink to="/" class="moyu-back">← 返回首页</RouterLink>
@@ -40,7 +48,7 @@
 <script>
 // ARG《第五张财签》是独立项目，已迁到 works 子域；
 // 写绝对地址，避免在 self 子域下变成 /arg_01/ 而 404。
-const ARG_URL = 'https://works.briandolph.xyz/arg/arg_01/'
+const ARG_URL = 'https://works.lycorisnull.com/arg/arg_01/'
 
 export default {
   name: 'MoyuPage',
@@ -79,6 +87,11 @@ export default {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+.moyu-head p {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--app-text-secondary);
 }
 
 .moyu-list {
@@ -147,6 +160,18 @@ export default {
   transform: translateX(3px);
 }
 
+.moyu-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  padding: 0.7rem 1rem;
+  font-size: 0.8rem;
+  color: var(--app-text-muted);
+  border: 1px dashed var(--app-border);
+  border-radius: 16px;
+}
 
 .moyu-back {
   display: block;

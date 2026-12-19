@@ -34,7 +34,7 @@ import { ref, onMounted, onUnmounted } from 'vue'
 
 // 旅行猪猪（一池猪咪）是独立项目，独立构建、独立部署在子域。
 // 这里只做「装在原来单人跑团的位置」的壳：一个全屏 iframe + 两个出口。
-const PIGGY_URL = 'https://trapiggy.briandolph.xyz/'
+const PIGGY_URL = 'https://trapiggy.lycorisnull.com/'
 
 export default {
   name: 'TravelPiggy',
